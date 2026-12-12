@@ -1,8 +1,6 @@
 # Positive
 
-用户中心。后端提供注册、登录和用户管理接口，前端只做这些能力：首页、登录注册、个人中心，以及管理员才能进入的用户管理。
-
-帖子接口仍留在后端，页面上不展示。
+用户中心。后端提供注册、登录和用户管理接口，前端做首页、登录注册、个人中心，以及管理员才能进入的用户管理。
 
 ## 环境
 
@@ -45,7 +43,7 @@ npm run dev
 | `/user` | 管理员 | 按账号、用户名搜索，编辑，删除 |
 | `/user/add` | 管理员 | 新建用户，初始密码 `12345678` |
 
-未登录访问内部页面会去登录页，并带上原来的地址。已登录再打开登录页会回首页。普通用户打开 `/user` 或 `/user/add` 会回到首页。`/post` 和 `/admin/user` 会转到 `/user`，仍然要管理员权限。
+未登录访问内部页面会去登录页，并带上原来的地址。已登录再打开登录页会回首页。普通用户打开 `/user` 或 `/user/add` 会回到首页。`/admin/user` 会转到 `/user`，仍然要管理员权限。
 
 管理员判断认两种值：`admin` 和 `1`。当前库里的角色是整数，`0` 是普通用户，`1` 是管理员。把某个账号提成管理员：
 
@@ -103,8 +101,6 @@ UPDATE xr.user SET userRole = 1 WHERE userAccount = '你的账号';
 
 页面上的角色选项是 `user` / `admin`，请求发出前会转成 `0` / `1`。性别：`0` 男，`1` 女。
 
-`/api/post` 仍可调用，列表接口要求管理员。前端没有帖子页面。
-
 接口文档类 `Knife4jConfig` 只在 `dev` profile 下加载。默认启动没有打开这个 profile。需要文档时加上：
 
 ```bash
@@ -149,7 +145,7 @@ UPDATE xr.user SET userAvatar = avatarUrl WHERE userAvatar IS NULL;
 ## 目录
 
 ```text
-backend/     Spring Boot：用户与帖子接口、Session、MyBatis-Plus
+backend/     Spring Boot：用户接口、Session、MyBatis-Plus
 frontend/    Vue 3 + Vite + Ant Design Vue
 sql/ddl.sql  另一套建表草稿，目标库是 my_db
 ```

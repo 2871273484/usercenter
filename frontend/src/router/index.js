@@ -41,10 +41,6 @@ const router = createRouter({
           meta: { title: '个人中心' },
         },
         {
-          path: 'post',
-          redirect: '/user',
-        },
-        {
           path: 'admin/user',
           redirect: '/user',
         },
