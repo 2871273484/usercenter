@@ -69,9 +69,8 @@ router.beforeEach(async (to) => {
   return true
 })
 
-router.afterEach((to) => {
-  const title = to.meta.title || 'Positive'
-  document.title = `${title} · Positive`
+router.afterEach(() => {
+  document.title = 'Positive'
 })
 
 export default router
